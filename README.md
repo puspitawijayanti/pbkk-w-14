@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Mata kuliah** | Pemrograman Berbasis Kerangka Kerja (PBKK C) — Quiz 2 |
-| **Nama / NIM** | Puspita Wijayanti Kusuma |
+| **Nama / NIM** | Puspita Wijayanti Kusuma / 5025241059 |
 | **Kelas / Dosen** | PBKK C |
 | **Tanggal** | 3 Desember 2026 |
 | **Sumber kebutuhan** | `PRD_Aplikasi_TIKETIN_CodeIgniter4.pdf` (v1.0, 2 Desember 2026) |
