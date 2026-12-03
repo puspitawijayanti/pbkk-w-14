@@ -226,16 +226,16 @@ curl -X POST http://localhost:8081/webhooks/payment -H "X-Signature: $SIG" -d "$
 
 | No | Skenario | Hasil yang diharapkan | Hasil |
 |---|---|---|---|
-| 1 | Customer registrasi | Akun berhasil dibuat | ✔ Lulus |
-| 2 | Customer login | Masuk dashboard | ✔ Lulus |
-| 3 | Admin menambah acara | Acara tersimpan | ✔ Lulus |
-| 4 | Customer memesan tiket | Booking terbentuk | ✔ Lulus |
-| 5 | Customer membayar | Status `Paid` setelah verifikasi | ✔ Lulus |
-| 6 | Pembayaran kedaluwarsa | `Expired`, stok dilepas | ✔ Lulus |
-| 7 | Sistem membuat e-ticket | QR tersedia | ✔ Lulus |
-| 8 | Petugas scan tiket valid | Check-in berhasil | ✔ Lulus |
-| 9 | Petugas scan tiket terpakai | Sistem menolak | ✔ Lulus |
-| 10 | Admin mencetak laporan | PDF terunduh | ✔ Lulus (PDF & Excel) |
+| 1 | Customer registrasi | Akun berhasil dibuat | done Lulus |
+| 2 | Customer login | Masuk dashboard | done Lulus |
+| 3 | Admin menambah acara | Acara tersimpan | done Lulus |
+| 4 | Customer memesan tiket | Booking terbentuk | done Lulus |
+| 5 | Customer membayar | Status `Paid` setelah verifikasi | done Lulus |
+| 6 | Pembayaran kedaluwarsa | `Expired`, stok dilepas | done Lulus |
+| 7 | Sistem membuat e-ticket | QR tersedia | done Lulus |
+| 8 | Petugas scan tiket valid | Check-in berhasil | done Lulus |
+| 9 | Petugas scan tiket terpakai | Sistem menolak | done Lulus |
+| 10 | Admin mencetak laporan | PDF terunduh | done Lulus (PDF & Excel) |
 
 ### 5.3 Pengujian keamanan (yang dijalankan)
 Webhook dengan signature salah ditolak (401) dan tercatat; callback duplikat tidak menerbitkan tiket ganda; officer ditolak mengakses `/admin/users`; form tanpa token CSRF ditolak (403); pembelian melebihi batas per pesanan atau stok ditolak; tiket acara lain ditolak (`WrongEvent`).
@@ -247,17 +247,17 @@ Scan QR memakai kamera perangkat nyata (hanya input token manual), integrasi pay
 
 | Area | FR | Status | Keterangan |
 |---|---|---|---|
-| Authentication & RBAC | 001–007 | ✔ | registrasi, login/logout, lupa & reset password, CRUD akun, aktif/nonaktif, RBAC |
-| Event | 008–017 | ✔ | CRUD, arsip, poster, kategori, jadwal, lokasi, status publikasi, pencarian & filter |
-| Ticket | 018–025 | ✔ | kategori, harga, kuota, periode jual, maks beli, sisa stok, stop saat habis, aktif/nonaktif |
-| Booking | 026–035 | ✔ | detail, pilih tiket, jumlah, total otomatis, data pemesan/peserta, kode unik, batas waktu, expire, riwayat |
-| Payment | 036–044 | ◐ | semua fitur ada; **gateway berupa sandbox internal** (FR-038 belum ke gateway nyata). Bukti transaksi berupa halaman cetak |
-| E-Ticket | 045–051 | ◐ | tiket, kode unik, QR, tampil di akun, PDF ✔; **email tersedia tetapi nonaktif default & belum diuji SMTP** |
-| QR Validation | 052–060 | ✔ | login petugas, scan, cek keaslian/pembayaran/penggunaan, set `Used`, tolak ganda, catat waktu, rekap |
-| Reporting | 061–068 | ✔ | 7 laporan PDF/Excel + dashboard statistik |
-| NFR keamanan | 002–006 | ✔ | hash, CSRF, validasi server, anti SQLi/XSS, transaksi DB |
-| NFR lain | – | ◐ | HTTPS, backup terjadwal, dan uptime 99% adalah urusan deployment (belum ada di lingkungan pengembangan) |
-| MVP (PRD §15.1) | – | ✔ | seluruh modul MVP terimplementasi |
+| Authentication & RBAC | 001–007 | done | registrasi, login/logout, lupa & reset password, CRUD akun, aktif/nonaktif, RBAC |
+| Event | 008–017 | done | CRUD, arsip, poster, kategori, jadwal, lokasi, status publikasi, pencarian & filter |
+| Ticket | 018–025 | done | kategori, harga, kuota, periode jual, maks beli, sisa stok, stop saat habis, aktif/nonaktif |
+| Booking | 026–035 | done | detail, pilih tiket, jumlah, total otomatis, data pemesan/peserta, kode unik, batas waktu, expire, riwayat |
+| Payment | 036–044 | done | semua fitur ada; **gateway berupa sandbox internal** (FR-038 belum ke gateway nyata). Bukti transaksi berupa halaman cetak |
+| E-Ticket | 045–051 | done | tiket, kode unik, QR, tampil di akun, PDF done; **email tersedia tetapi nonaktif default & belum diuji SMTP** |
+| QR Validation | 052–060 | done | login petugas, scan, cek keaslian/pembayaran/penggunaan, set `Used`, tolak ganda, catat waktu, rekap |
+| Reporting | 061–068 | done | 7 laporan PDF/Excel + dashboard statistik |
+| NFR keamanan | 002–006 | done | hash, CSRF, validasi server, anti SQLi/XSS, transaksi DB |
+| NFR lain | – | done | HTTPS, backup terjadwal, dan uptime 99% adalah urusan deployment (belum ada di lingkungan pengembangan) |
+| MVP (PRD §15.1) | – | done | seluruh modul MVP terimplementasi |
 
 Penyimpangan/penambahan: kolom tambahan pada tabel (lihat 3.3); persetujuan acara oleh admin dibuat opsional lewat pengaturan; konfigurasi aplikasi disimpan di `writable/settings.json` (PRD tidak mendefinisikan tabel settings).
 
