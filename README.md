@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| **Mata kuliah** | Pemrograman Berbasis Kerangka Kerja (PBKK) — Quiz 2 |
-| **Nama / NIM** | _(isi nama & NIM)_ |
-| **Kelas / Dosen** | _(isi kelas & dosen pengampu)_ |
+| **Mata kuliah** | Pemrograman Berbasis Kerangka Kerja (PBKK C) — Quiz 2 |
+| **Nama / NIM** | Puspita Wijayanti Kusuma |
+| **Kelas / Dosen** | PBKK C |
 | **Tanggal** | 3 Desember 2026 |
 | **Sumber kebutuhan** | `PRD_Aplikasi_TIKETIN_CodeIgniter4.pdf` (v1.0, 2 Desember 2026) |
-| **Kode sumber** | repositori ini (`README.md`, `docs/DOKUMENTASI.md`) |
+| **Source Code** | repositori ini (`README.md`, `docs/DOKUMENTASI.md`) |
 
 ---
 
